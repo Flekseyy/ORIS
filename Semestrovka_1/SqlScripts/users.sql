@@ -1,0 +1,1 @@
+INSERT INTO public.users (login, password_hash, created_at, updated_at, id) VALUES ('admin', 'pbkdf2-sha256$600000$MGYSToy2ZZNIcJJIDrYSpw==$KOPQlrPcWdWk9ca4C6y5SgEcea963bMX5fKJOj+peXI=', '2026-11-21 00:04:19.311066 +00:00', '2026-11-26 17:26:32.056594 +00:00', 1);

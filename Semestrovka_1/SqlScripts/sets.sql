@@ -1,0 +1,13 @@
+INSERT INTO public.sets (id, code, name, release_date) VALUES (2, 'BloodAndIron', '{"en": "Blood and Iron", "ru-RU": "Кровь и железо"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (1, 'Base', '{"en": "Base Set", "ru-RU": "Базовый набор"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (3, 'CovertOps', '{"en": "Covert Ops", "ru-RU": "Тайные операции"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (4, 'NavalWarfare', '{"en": "Naval Warfare", "ru-RU": "Морская война"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (5, 'WinterWar', '{"en": "Winter War", "ru-RU": "Зимняя война"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (6, 'Breakthrough', '{"en": "Breakthrough", "ru-RU": "Прорыв"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (7, 'OceaniaStorm', '{"en": "Oceania Storm", "ru-RU": "Океанийский шторм"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (8, 'Allegiance', '{"en": "Allegiance", "ru-RU": "Верность"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (9, 'Homefront', '{"en": "Homefront", "ru-RU": "Тыл"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (30, 'WorldAtWar', '{"en": "WorldAtWar"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (31, 'Legions', '{"en": "Legions"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (32, 'BrothersInArms', '{"en": "BrothersInArms"}', null);
+INSERT INTO public.sets (id, code, name, release_date) VALUES (33, 'TheatersOfWar', '{"en": "TheatersOfWar"}', null);

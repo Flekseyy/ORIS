@@ -1,0 +1,10 @@
+INSERT INTO public.factions (id, name, display_name) VALUES (6, 'France', '{"en": "France", "fr-FR": "France", "ru-RU": "Франция"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (3, 'Soviet', '{"en": "Soviet Union", "ru-RU": "СССР"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (7, 'Italy', '{"en": "Italy", "it-IT": "Italia", "ru-RU": "Италия"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (5, 'Japan', '{"en": "Japan", "ja-JP": "日本", "ru-RU": "Япония"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (4, 'USA', '{"en": "United States", "ru-RU": "США"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (2, 'Britain', '{"en": "Britain", "fr-FR": "Grande-Bretagne", "ru-RU": "Британия"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (10, 'Anzac', '{"en": "ANZAC", "ru-RU": "АНЗАК"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (1, 'Germany', '{"en": "Germany", "de-DE": "Deutschland", "ru-RU": "Германия"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (8, 'Poland', '{"en": "Poland", "pl-PL": "Polska", "ru-RU": "Польша"}');
+INSERT INTO public.factions (id, name, display_name) VALUES (9, 'Finland', '{"en": "Finland", "fi-FI": "Suomi", "ru-RU": "Финляндия"}');

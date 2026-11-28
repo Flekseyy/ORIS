@@ -1,0 +1,18 @@
+INSERT INTO public.attributes (id, slug, description) VALUES (1, 'blitz', '{"en": "Blitz: Can attack immediately after deployment.", "ru-RU": "Блиц: Может атаковать сразу после размещения."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (7, 'BecomesVeteran', '{"en": "Becomes Veteran after operating.", "ru-RU": "Становится Ветераном после использования."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (21, 'OnlySpawnable', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (4, 'shock', '{"en": "Shock: Deals damage to defending unit when attacking.", "ru-RU": "Шок: Наносит урон защищающемуся юниту при атаке."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (2, 'smokescreen', '{"en": "Smokescreen: Cannot be targeted by enemy orders.", "ru-RU": "Дымовая завеса: Не может быть целью вражеских приказов."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (5, 'fury', '{"en": "Fury: Attacks twice per turn.", "ru-RU": "Ярость: Атакует дважды за ход."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (3, 'guard', '{"en": "Guard: Enemy units must attack this unit first.", "ru-RU": "Страж: Вражеские юниты обязаны атаковать этот юнит."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (6, 'bond', '{"en": "Bond: Gets +1/+1 for each adjacent friendly unit.", "ru-RU": "Связь: Получает +1/+1 за каждого соседнего дружественного юнита."}');
+INSERT INTO public.attributes (id, slug, description) VALUES (27, 'alpine', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (28, 'intel1', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (29, 'ambush', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (30, 'intel3', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (31, 'intel2', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (32, 'covert', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (33, 'heavyArmor1', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (34, 'heavyArmor2', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (35, 'salvage', null);
+INSERT INTO public.attributes (id, slug, description) VALUES (36, 'heavyArmor3', null);
