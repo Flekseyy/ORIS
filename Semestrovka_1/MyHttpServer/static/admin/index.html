@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .admin-container { max-width: 1200px; margin: 10rem auto 4rem; padding: 0 2rem; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .admin-table { width: 100%; border-collapse: collapse; }
+        .admin-table th, .admin-table td { padding: 1rem; border: 1px solid var(--c-line); text-align: left; }
+        .admin-table th { background: #2a2a2a; }
+        .btn { padding: 0.5rem 1rem; text-decoration: none; color: #ebebdc; border: 1px solid #ebebdc; border-radius: 4px; display: inline-block; margin-right: 0.5rem; }
+        .btn:hover { color: #0b0c0a; }
+        .btn-danger { border-color: #f44336; color: #f44336; }
+        .btn-danger:hover {  color: #fff; }
+        .btn-primary { border-color: #dba122; color: #0b0c0a; font-weight: bold; }
+    </style>
+</head>
+<body class="main">
+<script src="/admin/admin.js" defer></script>
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>Управление карточками</h1>
+        <div>
+            <a href="/admin/card/add" class="btn btn-primary">+ Добавить карточку</a>
+            <form action="/auth/logout" method="POST" style="display:inline;">
+                <a href="/cards/list" class="btns">Вернуться</a>
+                <button type="submit" class="btn">Выйти</button>
+            </form>
+        </div>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Нация</th>
+            <th>Сет</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        $foreach (var card in Cards) {
+        <tr>
+            <td>$card.Id</td>
+            <td>$card.Name</td>
+            <td>$card.Nation</td>
+            <td>$card.SetName</td>
+            <td>
+                <a href="/admin/card/edit/$card.Id" class="btn">Редактировать</a>
+                <form action="/admin/card/delete/$card.Id" method="POST" style="display:inline;" onsubmit="return confirm('Удалить карточку?');">
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

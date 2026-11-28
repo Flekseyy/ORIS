@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>$if (IsEdit) {Редактирование} else {Добавление} карточки</title>
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="/admin/admin.js" defer></script>
+    <style>
+        .admin-form { max-width: 800px; margin: 10rem auto 4rem; padding: 2rem; border-radius: 8px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 0.8rem; border: 1px solid var(--c-line); color: var(--c-text); border-radius: 4px; }
+        .drop-zone {
+            display: block; padding: 20px; border: 2px dashed #007bff;
+            border-radius: 8px; text-align: center; cursor: pointer;
+            background: #f8f9fa; transition: 0.2s;
+        }
+        .drop-zone:hover {
+            background: #e2e6ea;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .hidden { display: none; }
+        #previewImage { max-width: 100%; margin-top: 15px; border-radius: 6px; }
+        .error { color: #dc3545; font-size: 14px; margin-top: 10px; }
+        button {
+            margin-top: 15px;margin-bottom: 15px; padding: 10px 20px; width: 200px;
+            background: #28a745; color: #fff; border: none; border-radius: 5px; cursor: pointer;
+        }
+    </style>
+</head>
+<body class="main">
+<div class="admin-form">
+    <h1>$if (IsEdit) {Редактировать} else {Добавить} карточку</h1>
+    $if (Error) {<p class="error">$Error</p>}
+    <form
+            id="cardForm"
+            action="$if (IsEdit) {/admin/card/edit/$Card.Id} else {/admin/card/add}"
+            method="POST"
+            enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Название</label>
+            <input type="text" name="Name" value="$Card.Name" required>
+        </div>
+        <div class="form-group">
+            <label for="imageInput">Изображение карточки</label>
+
+            <label for="imageInput" class="drop-zone">
+                Выберите изображение или перетащите его сюда
+                <br>
+                <small>JPG, PNG, WEBP, AVIF. До 5 МБ, максимум 2000×2000 px</small>
+            </label>
+
+            <input
+                    type="file"
+                    id="imageInput"
+                    name="Image"
+                    accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif"
+                    hidden>
+
+            $if (Card.ImageUrl) {<div class="current-image"><small>Текущее изображение (останется, если не выбрать новое):</small><img src="$Card.ImageUrl" alt="Текущее изображение" style="max-width:100%;border-radius:6px;margin-top:8px"></div>}
+
+            <div id="previewContainer" class="hidden">
+                <img id="previewImage" src="" alt="Предпросмотр изображения">
+            </div>
+
+            <p id="errorMessage" class="error"></p>
+        </div>
+        <div class="form-group">
+            <label>Нация</label>
+            <select name="Nation" required>
+                $foreach (var nation in Nations) {
+                <option value="$nation" $if (Card.Nation == nation) {selected}>$nation</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Тип</label>
+            <select name="Type" required>
+                $foreach (var cardType in Types) {
+                <option value="$cardType" $if (Card.Type == cardType) {selected}>$cardType</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Редкость</label>
+            <select name="Rarity" required>
+                $foreach (var rarity in Rarities) {
+                <option value="$rarity" $if (Card.Rarity == rarity) {selected}>$rarity</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Сет (Code)</label>
+            <select name="SetCode" required>
+                $foreach (var setCode in Sets) {
+                <option value="$setCode" $if (Card.SetCode == setCode) {selected}>$setCode</option>
+                }
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <div class="form-group" style="flex:1">
+                <label>Kredits</label>
+                <input type="number" name="Kredits" value="$Card.Kredits" required>
+            </div>
+            <div class="form-group" style="flex:1">
+                <label>Operation Cost</label>
+                <input type="number" name="OperationCost" value="$Card.OperationCost">
+            </div>
+            <div class="form-group" style="flex:1">
+                <label>Attack</label>
+                <input type="number" name="Attack" value="$Card.Attack">
+            </div>
+            <div class="form-group" style="flex:1">
+                <label>Defense</label>
+                <input type="number" name="Defense" value="$Card.Defense">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Описание (Текст)</label>
+            <div id="editor"></div>
+            <input type="hidden" name="Text" id="hiddenText" value="$Card.Text">
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <input type="hidden" name="returnUrl" value="$ReturnUrl">
+            <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer; font-size: 1.6rem;">Сохранить</button>
+            <form method="post" action="/auth/logout" style="display:inline">
+                <button type="submit" class="btn-danger">Разрегаться</button>
+            </form>
+            <a href="/admin/card" class="btn-secondary">Вернуться</a>
+            
+        </div>
+    </form>
+</div>
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script>
+
+    var quill = new Quill('#editor', {
+        theme: 'snow',
+        placeholder: 'Введите описание карты...'
+    });
+    var initialText = document.getElementById('hiddenText').value.text;
+    if (initialText) {
+        quill.root.innerHTML = initialText;
+    }
+    document.getElementById('cardForm').addEventListener('submit', function() {
+        document.getElementById('hiddenText').value.text = quill.root.innerHTML;
+    });
+
+</script>
+</body>
+</html>
