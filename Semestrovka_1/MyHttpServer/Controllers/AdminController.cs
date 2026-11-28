@@ -16,7 +16,6 @@ public class AdminController(ICardService cards, IReturnUrlService returnUrl) : 
     [Get("card")]
     public async Task<IActionResult> Index()
     {
-        // Запоминаем текущий URL с query как "точку возврата"
         var currentUrl = Context!.Request.Url?.PathAndQuery ?? "/admin/card";
         returnUrl.Remember(Context.Response, currentUrl);
 
@@ -79,7 +78,6 @@ public class AdminController(ICardService cards, IReturnUrlService returnUrl) : 
         string? returnUrlOverride = null)
     {
         var sets = await cards.GetSetCodesAsync();
-        // Берём returnUrl из cookie или из параметра
         var savedReturnUrl = returnUrlOverride ?? returnUrl.Read(Context!.Request) ?? "/admin/card";
         
         return PageResult("/admin/card-form.html", new

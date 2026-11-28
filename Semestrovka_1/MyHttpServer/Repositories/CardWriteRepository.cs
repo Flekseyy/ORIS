@@ -32,9 +32,8 @@ public sealed class CardWriteRepository(IOrmContext orm, PgEnumLabels enums) : I
 
         var parameters = Parameters(entity, values);
         parameters.Add(new("@id", id));
-        parameters.Add(new("@card_id", $"{Slug(entity.Name, 45)}_{id}")); // card_id уникален и до 60 символов: слаг + id
-        parameters.Add(new("@import_id", id.ToString()));                  // varchar(10) NOT NULL
-
+        parameters.Add(new("@card_id", $"{Slug(entity.Name, 45)}_{id}"));
+        parameters.Add(new("@import_id", id.ToString()));                 
         await orm.ExecuteRawAsync(sql, parameters, cancellationToken);
         entity.Id = id;
         return entity;

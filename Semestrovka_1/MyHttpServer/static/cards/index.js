@@ -94,7 +94,7 @@
 
         function clearFilters() {
             state.filters = { search: '', nations: [], types: [], rarities: [], kredits: [], set: '', sort: '', desc: false };
-            document.cookie = 'card_filters=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+            document.cookie = 'card_filters=;expires=Thu, 01 Jan 2000 00:00:00 GMT;path=/';
             syncUrl();
             restoreState();
             load(true);
@@ -108,7 +108,7 @@
             const controller = new AbortController();
             state.controller = controller;
             state.loading = true;
-            if (reset) showStatus('Загрузка…');
+            if (reset) showStatus('Загрузка...');
 
             const page = reset ? 1 : state.page + 1;
             const params = filterParams();
@@ -134,7 +134,7 @@
                 if (countEl) countEl.textContent = data.total;
 
                 showStatus(data.total === 0 ? 'Ничего не найдено' : '');
-                saveFiltersToCookie(); // Сохраняем в куки после успешной загрузки
+                saveFiltersToCookie();
                 syncUrl();
             } catch (error) {
                 if (error.name === 'AbortError' || id !== state.requestId) return;
