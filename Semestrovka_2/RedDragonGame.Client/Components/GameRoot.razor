@@ -1,0 +1,42 @@
+@implements IAsyncDisposable
+@inject GameStore S
+
+@switch (S.Screen)
+{
+    case Screen.Login:
+        <Login S="S"/>
+        break;
+    case Screen.Lobby:
+        <Lobby S="S"/>
+        break;
+    default:
+        <Table S="S"/>
+        break;
+}
+
+@if (S.WinnerText is not null)
+{
+    <div class="overlay">
+        <div class="overlay-box">
+            <div class="trophy">🏆</div>
+            <div class="winner">@S.WinnerText</div>
+            <button class="btn" @onclick="S.BackToLobby">Вернуться в таверну</button>
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        S.Dispatch = a => _ = InvokeAsync(a);
+        S.Changed += OnChanged;
+    }
+
+    private void OnChanged() => StateHasChanged();
+
+    public async ValueTask DisposeAsync()
+    {
+        S.Changed -= OnChanged;
+        await S.DisposeAsync();
+    }
+}

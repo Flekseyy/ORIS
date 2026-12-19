@@ -1,0 +1,28 @@
+@{
+    var ch = P.CharacterId.ToLower();
+    var cls = $"seat ch-{ch}"
+              + (S.TargetId == P.Id ? " target" : "")
+              + (S.SelectingTarget && !P.IsOut ? " selectable" : "")
+              + (S.Snap?.CurrentPlayerId == P.Id ? " current" : "")
+              + (P.IsOut ? " out" : "");
+}
+<div id="seat-@P.Id" class="@cls" @onclick="() => S.SelectTarget(P.Id)">
+    <div class="seat-head">
+        <img class="portrait" src="@Img.Portrait(P.CharacterId)"/>
+        <div class="seat-names">
+            <div class="nick">@P.Name</div>
+            <div class="chname">@P.CharacterName</div>
+        </div>
+        <div class="seat-drinks">
+            <img src="images/back_05.png"/>
+            <div>@P.DrinkCount шт.</div>
+        </div>
+    </div>
+    <Track Fort="P.Fortitude" Alc="P.Alcohol"/>
+    <div class="statline">❤ @P.Fortitude &nbsp; 🍺 @P.Alcohol &nbsp; ✋ @P.HandCount &nbsp; 💰 @P.Gold</div>
+</div>
+
+@code {
+    [Parameter] public GameStore S { get; set; } = default!;
+    [Parameter] public PlayerInfo P { get; set; } = default!;
+}

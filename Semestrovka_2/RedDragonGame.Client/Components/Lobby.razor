@@ -1,0 +1,39 @@
+<div class="lobby">
+    <div class="panel lobby-head">
+        <img class="portrait" src="@Img.Portrait(S.MyCharacterId)"/>
+        <div>
+            <div class="lh-name">@S.MyName</div>
+            <div class="lh-char">@(string.IsNullOrEmpty(S.MyCharacterId) ? "Выберите персонажа" : S.MyCharacterName)</div>
+        </div>
+    </div>
+
+    <div class="characters">
+        @foreach (var c in S.Characters)
+        {
+            var mine = c.TakenBy == S.MyId && !string.IsNullOrEmpty(S.MyId);
+            var taken = !string.IsNullOrEmpty(c.TakenBy) && !mine;
+            <div class="char-card ch-@c.Id.ToLower() @(mine ? "mine" : "") @(taken ? "taken" : "")"
+                 @onclick="() => Choose(c, taken || mine)">
+                <img src="@Img.Portrait(c.Id)"/>
+                <div class="cc-name">@c.Name</div>
+                <div class="cc-desc">@c.Description</div>
+                <div class="cc-status">@(mine ? " Ваш персонаж" : taken ? "Занят: " + S.Name(c.TakenBy) : "Свободен")</div>
+            </div>
+        }
+    </div>
+
+    <div class="panel lobby-players">
+        В таверне:
+        @string.Join(",  ", S.LobbyPlayers.Select(p =>
+            $"{p.Name} ({(string.IsNullOrEmpty(p.CharacterId) ? "выбирает…" : p.CharacterId)}{(p.Ready ? ", готов" : "")})"))
+    </div>
+    <button class="btn big" disabled="@(!S.CanReady)" @onclick="S.ToggleReadyAsync">
+        @(S.MyReady ? "ОТМЕНИТЬ ГОТОВНОСТЬ" : "ГОТОВ")
+    </button>
+</div>
+
+@code {
+    [Parameter] public GameStore S { get; set; } = default!;
+
+    private Task Choose(CharacterDto c, bool blocked) => blocked ? Task.CompletedTask : S.ChooseCharacterAsync(c.Id);
+}

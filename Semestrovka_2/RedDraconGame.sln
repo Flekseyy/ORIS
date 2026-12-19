@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedDragonGame.Client", "RedDragonGame.Client\RedDragonGame.Client.csproj", "{BAC6813A-BCA6-429B-9C07-0C8CEC2EF3EC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedDragonGame.Server", "RedDragonGame.Server\RedDragonGame.Server.csproj", "{3786946C-088D-47AF-AD13-2B5D02D42C2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedDragonGame.Protocol", "RedDragonGame.Protocol\RedDragonGame.Protocol.csproj", "{465CEA50-D861-41D9-A767-9F3B32106B7D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedDragonGame.Core", "RedDragonGame.Core\RedDragonGame.Core.csproj", "{EA0604FF-ED33-4529-8512-0EDBEED60298}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BAC6813A-BCA6-429B-9C07-0C8CEC2EF3EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAC6813A-BCA6-429B-9C07-0C8CEC2EF3EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAC6813A-BCA6-429B-9C07-0C8CEC2EF3EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAC6813A-BCA6-429B-9C07-0C8CEC2EF3EC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3786946C-088D-47AF-AD13-2B5D02D42C2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3786946C-088D-47AF-AD13-2B5D02D42C2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3786946C-088D-47AF-AD13-2B5D02D42C2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3786946C-088D-47AF-AD13-2B5D02D42C2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{465CEA50-D861-41D9-A767-9F3B32106B7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{465CEA50-D861-41D9-A767-9F3B32106B7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{465CEA50-D861-41D9-A767-9F3B32106B7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{465CEA50-D861-41D9-A767-9F3B32106B7D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA0604FF-ED33-4529-8512-0EDBEED60298}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA0604FF-ED33-4529-8512-0EDBEED60298}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA0604FF-ED33-4529-8512-0EDBEED60298}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA0604FF-ED33-4529-8512-0EDBEED60298}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

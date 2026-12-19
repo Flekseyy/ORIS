@@ -1,0 +1,109 @@
+@{
+    var opp = S.Opponents;
+    var ctl = S.GetControls();
+    var me = S.Me;
+    var myCh = S.MyCharacterId.ToLower();
+    var turnName = S.Snap is null ? "" : S.Name(S.Snap.CurrentPlayerId) + (S.MyTurn ? " (вы)" : "");
+}
+<div class="table">
+
+    <!-- левая колонка -->
+    <div class="col-left">
+        <div class="panel turn">Ход: @turnName</div>
+        <div class="slot-left">
+            @if (opp.Count >= 2) { <Seat S="S" P="opp[0]"/> }
+        </div>
+        <div class="me">
+            <div class="mepanel ch-@myCh">
+                <img class="portrait big" src="@Img.Portrait(S.MyCharacterId)"/>
+                <div>
+                    <div class="nick">@S.MyName@(S.MyTurn ? " ⏵" : "")</div>
+                    <div class="chname">@S.MyCharacterName</div>
+                </div>
+            </div>
+            <div id="seat-@S.MyId" class="mepanel stats ch-@myCh @(me?.IsOut == true ? "out" : "")">
+                @if (me is not null)
+                {
+                    <Track Fort="me.Fortitude" Alc="me.Alcohol"/>
+                    <div class="me-row">
+                        <img class="drink-back" src="images/back_05.png"/>
+                        <div>
+                            <div class="statline">❤ @me.Fortitude &nbsp; 🍺 @me.Alcohol &nbsp; ✋ @me.HandCount &nbsp; 🪙 @me.Gold</div>
+                            <div class="statline">«Выпей меня!» ×@me.DrinkCount</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- центр -->
+    <div class="col-center">
+        <div class="slot-top">
+            @if (opp.Count == 1) { <Seat S="S" P="opp[0]"/> }
+            else if (opp.Count == 3) { <Seat S="S" P="opp[1]"/> }
+        </div>
+        <div class="slot-right">
+            @if (opp.Count == 2) { <Seat S="S" P="opp[1]"/> }
+            else if (opp.Count == 3) { <Seat S="S" P="opp[2]"/> }
+        </div>
+
+        <div class="board">
+            <div id="deck-pile" class="pile">
+                <div class="cap">Колода</div>
+                <img src="images/back_05.png"/>
+                <div class="num">@S.Snap?.DrawPileCount</div>
+                <div class="small">сброс напитков: @S.Snap?.DiscardPileCount</div>
+            </div>
+            <div class="pile">
+                <div class="cap">@(string.IsNullOrEmpty(S.TableTitle) ? "На столе" : S.TableTitle)</div>
+                <div id="table-slot" class="slot-card @(S.Pending ? "active" : "")">
+                    @if (S.TableDefId.Length > 0) { <img src="images/@(S.TableDefId)"/> }
+                </div>
+                <div class="gold">🪙 Таверна: @S.Snap?.TavernGold</div>
+            </div>
+            <div class="pile">
+                <div class="cap">Сброс</div>
+                <div id="discard-slot" class="slot-card small-slot">
+                    @if (S.DiscardDefId.Length > 0) { <img class="tilt" src="images/@(S.DiscardDefId)"/> }
+                </div>
+                <div class="num">@S.DiscardCount</div>
+            </div>
+        </div>
+
+        <Fan S="S"/>
+    </div>
+
+    <!-- правая колонка -->
+    <div class="col-right">
+        <div class="panel log">
+            <div class="log-title">Журнал игры</div>
+            <div class="log-list">
+                @foreach (var line in Enumerable.Reverse(S.Log))
+                {
+                    <div class="log-line">@line</div>
+                }
+            </div>
+        </div>
+        <div class="panel actions">
+            <div class="status">@ctl.Status</div>
+            <div class="target">@(S.TargetId.Length == 0 ? "Цель: нажмите на соперника" : "Цель: " + S.Name(S.TargetId))</div>
+            @if (ctl.MainVisible)
+            {
+                <button class="btn" @onclick="S.MainActionAsync">@ctl.MainText</button>
+            }
+            @foreach (var r in ctl.Reactions)
+            {
+                <button class="btn react" @onclick="() => S.RespondAsync(r)">@r.Label</button>
+            }
+            @if (ctl.SecondaryVisible)
+            {
+                <button class="btn sec" @onclick="S.SecondaryAsync">@ctl.SecondaryText</button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public GameStore S { get; set; } = default!;
+}

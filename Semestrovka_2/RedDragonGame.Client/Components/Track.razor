@@ -1,0 +1,21 @@
+@{
+    var gap = Fort - Alc;
+    var level = gap <= 2 ? "danger" : gap <= 5 ? "warn" : "ok";
+}
+<div class="track">
+    <div class="track-line"></div>
+    <div class="track-gap @level" style="left:@(Pct(Alc))%;width:@(Pct(Math.Max(Fort - Alc, 0)))%"></div>
+    @for (var i = 0; i <= 20; i += 5)
+    {
+        <div class="tick" style="left:@(Pct(i))%"><span>@i</span></div>
+    }
+    <div class="token alc" style="left:@(Pct(Alc))%" title="Опьянение">О</div>
+    <div class="token fort" style="left:@(Pct(Fort))%" title="Стойкость">С</div>
+</div>
+
+@code {
+    [Parameter] public int Fort { get; set; } = 20;
+    [Parameter] public int Alc { get; set; }
+
+    private static string Pct(int v) => (Math.Clamp(v, 0, 20) * 5).ToString(System.Globalization.CultureInfo.InvariantCulture);
+}

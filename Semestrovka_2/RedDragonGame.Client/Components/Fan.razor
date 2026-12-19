@@ -1,0 +1,53 @@
+@{
+    var n = S.Hand.Count;
+    var playable = S.PlayableUids;
+    var step = n <= 1 ? 0 : Math.Min(7.5, 70.0 / (n - 1));
+    const double R = 800;
+}
+<div class="fan">
+    @if (S.Viewed is not null)
+    {
+        <div class="card-popup" @onclick="() => S.CardClick(S.Viewed.Id)">
+            <div class="cp-title">@S.Viewed.Title</div>
+            <div class="cp-kind">@GameStore.KindLabel(S.Viewed.Kind)</div>
+            <div class="cp-text">@S.Viewed.Text</div>
+        </div>
+    }
+    @for (var i = 0; i < n; i++)
+    {
+        var c = S.Hand[i];
+        var th = (i - (n - 1) / 2.0) * step;
+        var rad = th * Math.PI / 180;
+        var x = R * Math.Sin(rad);
+        var y = R * (1 - Math.Cos(rad));
+        var sel = S.Selected.Contains(c.Id);
+        var can = playable.Contains(c.Id);
+        var viewed = S.Viewed?.Id == c.Id;
+        string tf, z;
+        if (sel || viewed)
+        {
+            tf = F(x, -110) + " rotate(0deg) scale(1.45)"; z = "100";
+        }
+        else if (can)
+        {
+            tf = F(x, y - 25) + " rotate(" + F2(th) + "deg)"; z = (50 + i).ToString();
+        }
+        else
+        {
+            tf = F(x, y) + " rotate(" + F2(th) + "deg)"; z = i.ToString();
+        }
+        var uid = c.Id;
+        <div class="fcard @(sel ? "sel" : "") @(can ? "playable" : "")" style="transform:@tf;z-index:@z" @onclick="() => S.CardClick(uid)">
+            <div class="fallback"><b>@c.Title</b><span>@GameStore.KindLabel(c.Kind)</span></div>
+            <img src="images/@(c.DefId)" alt="" onerror="this.style.visibility='hidden'"/>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public GameStore S { get; set; } = default!;
+
+    private static string F(double x, double y) =>
+        string.Create(System.Globalization.CultureInfo.InvariantCulture, $"translate({x:0.#}px,{y:0.#}px)");
+    private static string F2(double v) => v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+}

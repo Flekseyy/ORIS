@@ -1,0 +1,30 @@
+<div class="login">
+    <video class="login-video" autoplay loop muted playsinline src="Background.mp4"></video>
+    <div class="login-shade"></div>
+    <div class="login-box">
+        <div class="title1">ТАВЕРНА</div>
+        <div class="title2">КРАСНЫЙ ДРАКОН</div>
+        <hr/>
+        <input placeholder="Введите имя игрока" @bind="_name" @bind:event="oninput"/>
+        <input placeholder="Email" @bind="_email" @bind:event="oninput"/>
+        <input placeholder="Адрес сервера" @bind="_host" @bind:event="oninput"/>
+        @if (!string.IsNullOrEmpty(S.Error))
+        {
+            <div class="error">@S.Error</div>
+        }
+        <button class="btn" disabled="@_busy" @onclick="Connect">ВОЙТИ В ТАВЕРНУ</button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public GameStore S { get; set; } = default!;
+    private string _name = "", _email = "", _host = "127.0.0.1";
+    private bool _busy;
+
+    private async Task Connect()
+    {
+        _busy = true;
+        await S.ConnectAsync(_host, _name, _email);
+        _busy = false;
+    }
+}
